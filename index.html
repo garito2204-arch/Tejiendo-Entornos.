@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tejiendo Entornos</title>
+<meta name="description" content="Conectando personas, aprendizajes y realidades. Wiki sobre intervención profesional en los ámbitos educativo y social.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧶</text></svg>">
+<style>
+:root{--bg:#f6f7fb;--surf:#fff;--ink:#1c2340;--mute:#5b6382;--line:#dde1ee;--indigo:#26346b;--teal:#1f8a8a;--rose:#b8466f;--ochre:#d49a2f;--on:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#141831;--surf:#1d2342;--ink:#eceefa;--mute:#a4abcb;--line:#2e3560;--indigo:#9fb0ff;--teal:#5fd0cc;--rose:#f08bb0;--ochre:#f0c15a;--on:#141831}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3{font-family:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;line-height:1.2;margin:0}
+a{color:var(--indigo)}
+:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
+.weave{height:14px;background:
+repeating-linear-gradient(90deg,var(--indigo) 0 18px,var(--teal) 18px 36px,var(--rose) 36px 54px,var(--ochre) 54px 72px),var(--indigo);
+-webkit-mask:repeating-linear-gradient(0deg,#000 0 4px,transparent 4px 6px);mask:repeating-linear-gradient(0deg,#000 0 4px,transparent 4px 6px)}
+.layout{display:grid;grid-template-columns:270px 1fr;min-height:100vh}
+nav{position:sticky;top:0;align-self:start;height:100vh;overflow:auto;padding:24px 18px;border-right:1px solid var(--line);background:var(--surf)}
+nav .brand{font:700 1.35rem "Palatino Linotype",Palatino,Georgia,serif;color:var(--indigo);text-decoration:none;display:block;margin-bottom:4px}
+nav .tag{font-size:.82rem;color:var(--mute);margin:0 0 20px}
+nav a.l{display:block;padding:8px 12px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:.95rem;border-left:4px solid transparent}
+nav a.l:hover{background:var(--bg)}
+nav a.l[aria-current=page]{background:var(--bg);border-left-color:var(--rose);font-weight:600}
+main{padding:0 clamp(18px,5vw,64px) 56px;max-width:920px;width:100%}
+.menu{display:none}
+.hero{padding:48px 0 12px}
+.hero h1{font-size:clamp(2.4rem,6vw,3.8rem);color:var(--indigo)}
+.hero .sub{font-size:1.25rem;color:var(--teal);margin:8px 0 0;font-family:"Palatino Linotype",Palatino,Georgia,serif;font-style:italic}
+h2{font-size:1.7rem;margin:40px 0 12px;color:var(--indigo)}
+h3{font-size:1.2rem;margin:24px 0 8px}
+p{margin:0 0 14px;max-width:70ch}
+ul,ol{max-width:70ch;padding-left:22px;margin:0 0 14px}
+li{margin:5px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:14px}
+.card{display:block;text-decoration:none;color:var(--ink);background:var(--surf);border:1px solid var(--line);border-top:5px solid var(--c,var(--indigo));border-radius:10px;padding:16px 18px}
+.card:hover{border-color:var(--c,var(--indigo))}
+.card b{display:block;font:700 1.12rem "Palatino Linotype",Palatino,Georgia,serif;color:var(--c,var(--indigo));margin-bottom:4px}
+.card span{font-size:.93rem;color:var(--mute)}
+.quote{margin:40px 0 0;padding:22px 26px;background:var(--surf);border-left:6px solid var(--ochre);border-radius:0 10px 10px 0;font:italic 1.2rem/1.6 "Palatino Linotype",Palatino,Georgia,serif}
+.box{background:var(--surf);border:1px solid var(--line);border-left:6px solid var(--teal);border-radius:0 10px 10px 0;padding:16px 20px;margin:12px 0}
+.box p:last-child{margin:0}
+.tbl{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;min-width:100%;background:var(--surf)}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top;font-size:.95rem}
+th{background:var(--indigo);color:var(--on)}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:44px;padding-top:18px;border-top:1px solid var(--line);flex-wrap:wrap}
+.pn a{text-decoration:none;font-weight:600}
+footer{margin-top:40px;color:var(--mute);font-size:.9rem}
+@media (max-width:820px){
+.layout{grid-template-columns:1fr}
+nav{position:fixed;inset:0 25% 0 0;z-index:5;height:100%;transform:translateX(-102%);transition:transform .2s;box-shadow:4px 0 20px rgba(0,0,0,.25)}
+nav.open{transform:none}
+.menu{display:block;position:sticky;top:0;z-index:4;width:100%;padding:12px 18px;text-align:left;font:600 1rem system-ui;color:var(--ink);background:var(--surf);border:0;border-bottom:1px solid var(--line)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="weave" aria-hidden="true"></div>
+<button class="menu" id="menu" aria-expanded="false">☰ Menú</button>
+<div class="layout">
+<nav id="nav" aria-label="Temas"></nav>
+<main id="main" tabindex="-1"></main>
+</div>
+<script>
+var L=function(a){return "<ul>"+a.map(function(x){return "<li>"+x+"</li>"}).join("")+"</ul>"};
+var O=function(a){return "<ol>"+a.map(function(x){return "<li>"+x+"</li>"}).join("")+"</ol>"};
+var T=function(h,r){return '<div class="tbl"><table><tr>'+h.map(function(x){return "<th>"+x+"</th>"}).join("")+"</tr>"+r.map(function(x){return "<tr>"+x.map(function(y){return "<td>"+y+"</td>"}).join("")+"</tr>"}).join("")+"</table></div>"};
+var X=function(t){return '<div class="box">'+t+"</div>"};
+
+var topics=[
+{id:"consultoria-triadica",t:"Consultoría triádica",c:"#1f8a8a",d:"La importancia del trabajo colaborativo entre profesionales y docentes.",s:[
+["Introducción","<p>La consultoría triádica es una estrategia de intervención que permite trabajar de manera colaborativa para atender necesidades en contextos educativos y sociales. Su fuerza está en que diferentes personas, desde sus conocimientos y experiencias, buscan soluciones juntas.</p><p>Se procura que las personas involucradas no dependan por completo del especialista, sino que desarrollen herramientas propias para atender lo que ocurre en su entorno.</p>"],
+["¿Qué es?","<p>Es un modelo de <b>intervención indirecta</b> con tres participantes: un profesional especializado orienta a una persona (generalmente un docente o familiar) para que esta intervenga directamente con una tercera que necesita apoyo.</p>"+T(["Participante","Quién es","Función"],[["Consultor","Psicólogo, orientador o especialista","Orienta y proporciona estrategias"],["Consultante","Docente, tutor o familiar","Implementa el apoyo directamente"],["Cliente o beneficiario","Estudiante o persona que recibe la intervención","Recibe los beneficios"]])],
+["Objetivos",L(["<b>Identificar necesidades</b> que requieren atención.","<b>Brindar asesoramiento</b> a docentes, familiares u otros profesionales.","<b>Fortalecer habilidades</b> de quienes acompañan al beneficiario.","<b>Promover la colaboración</b> y la comunicación.","<b>Prevenir dificultades</b> antes de que se agraven.","<b>Favorecer el desarrollo</b>, el aprendizaje y la autonomía.","<b>Evaluar resultados</b> y ajustar estrategias."])],
+["Características",L(["Intervención indirecta y relación de tres participantes.","Trabajo colaborativo y asesoramiento profesional.","Carácter preventivo y enfoque contextual.","Desarrollo de habilidades y evaluación continua."])+"<p>La relación entre consultor y consultante se basa en el respeto, la confianza y la colaboración, sin que el especialista imponga sus decisiones.</p>"],
+["Cómo funciona",O(["<b>Identificación de la problemática:</b> aprendizaje, conducta, participación o adaptación.","<b>Solicitud de asesoramiento</b> al especialista.","<b>Análisis de la situación:</b> causas y factores que influyen.","<b>Diseño de estrategias</b> realistas y adecuadas al contexto.","<b>Aplicación:</b> el consultante actúa y el consultor acompaña.","<b>Evaluación de resultados</b> y ajustes.","<b>Seguimiento</b> para decidir si continuar, modificar o finalizar."])+"<h3>Enfoques</h3>"+L(["<b>Preventivo:</b> anticiparse a las dificultades.","<b>Terapéutico o remedial:</b> atender una dificultad ya presente.","<b>De desarrollo:</b> fortalecer habilidades y condiciones del entorno.","<b>Psicoeducativo:</b> mejorar prácticas educativas y relaciones."])+"<h3>Frente a la atención directa</h3>"+T(["Consultoría triádica","Atención directa"],[["El especialista asesora a otra persona.","El especialista trabaja directamente con el usuario."],["El consultante aplica las estrategias.","El profesional realiza la intervención."],["Fortalece las habilidades del consultante.","Atiende directamente las necesidades del usuario."]])],
+["Ejemplo práctico",X("<p>Una docente de primaria nota que un estudiante participa poco, evita el trabajo en equipo y le cuesta expresar sus ideas. Pide apoyo al psicólogo educativo, quien la escucha, analiza el contexto y propone: actividades en equipos pequeños, preguntas sencillas, reconocer esfuerzos, un ambiente de confianza y distintas formas de expresar ideas.</p><p>La docente las aplica y mantiene comunicación con el psicólogo. Tras algunas semanas, el estudiante participa más y se integra al grupo.</p>")+"<p>Aquí el psicólogo es el consultor, la docente la consultante y el estudiante el beneficiario. La responsabilidad no recae solo en el especialista.</p>"],
+["Importancia",L(["Fortalece el trabajo interdisciplinario.","Promueve la participación de familias y docentes.","Favorece la prevención y mejora las prácticas educativas.","Permite que las estrategias se apliquen a diario, aun cuando el psicólogo no está presente.","Contribuye al bienestar y al desarrollo integral."])]]},
+
+{id:"dua-par",t:"DUA & PAR",c:"#b8466f",d:"Estrategias y ajustes que favorecen la inclusión y la participación educativa.",s:[
+["DUA: ¿qué es?","<p>El Diseño Universal para el Aprendizaje es un enfoque que propone diseñar actividades, materiales y estrategias considerando la diversidad de los estudiantes desde el inicio. En lugar de adaptar solo cuando alguien tiene dificultades, ofrece distintas formas de acceder a la información, participar y demostrar lo aprendido.</p>"],
+["DUA: objetivos y características",L(["Garantizar oportunidades de aprendizaje para todos y respetar distintos ritmos.","Eliminar o disminuir barreras para la participación.","Promover autonomía y motivación.","<b>Características:</b> flexibilidad, inclusión, accesibilidad, participación, atención a la diversidad y autonomía."])],
+["DUA: tres principios",T(["Principio","Se relaciona con…","Estrategias"],[["Múltiples formas de implicación (el porqué)","Motivación e interés","Elegir entre actividades, vincular contenidos con la vida cotidiana, metas claras"],["Múltiples formas de representación (el qué)","Cómo se presenta la información","Imágenes, videos, esquemas, ejemplos, materiales escritos y orales"],["Múltiples formas de acción y expresión (el cómo)","Cómo se demuestra lo aprendido","Exposiciones, dibujos, mapas, maquetas, videos, explicación oral o escrita"]])],
+["DUA: ejemplo",X("<p>En el tema del cuidado del medio ambiente, una maestra presenta un video sobre reciclaje, explica con imágenes la separación de residuos, organiza una actividad práctica de clasificación y permite que cada alumno demuestre lo aprendido con un cartel, una exposición o una maqueta.</p>")],
+["PAR: ¿qué es?","<p>El Plan de Ajustes Razonables es una herramienta para identificar, organizar y dar seguimiento a las modificaciones, apoyos y estrategias que necesita un estudiante para acceder al aprendizaje y participar en igualdad de condiciones. Los ajustes razonables son adaptaciones necesarias según las necesidades individuales, siempre que no representen una carga desproporcionada o indebida. No reducen oportunidades de aprendizaje: eliminan barreras.</p>"],
+["PAR: objetivos y características",L(["Garantizar acceso, participación y aprendizaje.","Identificar barreras y establecer apoyos según necesidades individuales.","Involucrar a docentes, familias y profesionales, y dar seguimiento.","<b>Características:</b> individualizado, flexible, inclusivo, colaborativo, contextualizado, evaluativo y accesible."])],
+["PAR: cómo se elabora",O(["<b>Identificación de barreras:</b> comunicación, materiales, actividades, infraestructura o estrategias de enseñanza.","<b>Valoración de necesidades:</b> fortalezas, dificultades y apoyos, sin enfocarse solo en las limitaciones.","<b>Diseño de ajustes:</b> materiales adaptados, pictogramas, más tiempo, instrucciones por pasos, otra distribución del mobiliario, otras formas de responder una evaluación.","<b>Implementación</b> junto con los compañeros.","<b>Seguimiento y evaluación</b> para modificar lo necesario."])+"<p>Los ajustes no se aplican a todos por igual: responden a necesidades particulares.</p>"],
+["PAR: ejemplo",X("<p>Un estudiante tiene dificultades para comprender instrucciones largas y organizar actividades escritas. Docente, equipo de apoyo y familia definen un PAR con instrucciones cortas, actividades divididas en pasos, apoyos visuales, tiempo adicional, verificación de que entendió y descansos breves. El estudiante comprende mejor, participa con más seguridad y completa más trabajos.</p>")],
+["Importancia","<p>El DUA muestra que las dificultades no siempre dependen del estudiante, sino también de cómo se organiza la enseñanza. El PAR permite pasar de identificar una dificultad a actuar concretamente. Juntos fortalecen el trabajo colaborativo y una educación más justa e inclusiva.</p>"]]},
+
+{id:"seguimiento-fading",t:"Seguimiento y Fading",c:"#d49a2f",d:"El acompañamiento y la disminución gradual de apoyos para favorecer la autonomía.",s:[
+["Introducción","<p>No basta con identificar una dificultad y aplicar estrategias: hay que observar si funcionan y si la persona desarrolla autonomía. El seguimiento y el fading permiten acompañar el avance, evaluar resultados y retirar apoyos poco a poco para evitar la dependencia permanente.</p>"],
+["¿Qué son?","<h3>Seguimiento</h3><p>Observación y evaluación continua de los avances después de implementar una intervención: revisar si las estrategias dan resultados, identificar dificultades y modificar lo necesario.</p><h3>Fading</h3><p>También llamado desvanecimiento de apoyos: retirar o disminuir gradualmente la ayuda conforme la persona gana seguridad y autonomía. Si un estudiante necesita que le indiquen cada paso, se reducen poco a poco las indicaciones hasta que lo haga solo.</p>"],
+["Objetivos y características",L(["Identificar avances y dificultades, y evaluar la efectividad de las estrategias.","Disminuir gradualmente la dependencia y promover autonomía.","Lograr que lo aprendido se use en distintos contextos, manteniendo los apoyos que aún sean necesarios.","<b>Características:</b> continuo, individualizado, flexible, gradual, orientado a la autonomía, evaluativo y colaborativo."])],
+["Proceso de seguimiento",O(["Identificación de objetivos.","Observación de cómo responde la persona.","Registro de avances.","Evaluación de resultados frente a los objetivos.","Modificación de estrategias si no funcionan.","Continuidad de lo que da buenos resultados."])],
+["Proceso de fading",L(["<b>Ayudas verbales:</b> menos instrucciones y recordatorios.","<b>Ayudas físicas:</b> retirar poco a poco la asistencia.","<b>Apoyos visuales:</b> reducir imágenes o guías cuando ya no las necesita.","<b>Tiempo de espera:</b> dejar que intente antes de ayudar.","<b>Supervisión:</b> mayor independencia en ciertas tareas."])+"<p>Ambos procesos se complementan: el seguimiento indica cuándo empezar a retirar apoyos y el fading comprueba si lo aprendido se mantiene. Disminuir apoyos no es abandonar: si reaparecen dificultades, se pueden recuperar o modificar.</p>"],
+["Ejemplo práctico",X("<p>Un estudiante tiene dificultades para organizar sus materiales. Al inicio la docente le da una lista visual, recordatorios constantes y supervisión. Al notar avances, reduce primero los recordatorios verbales, luego deja que consulte la lista sin explicarle cada paso, después disminuye la supervisión y finalmente observa si organiza sus materiales sin ayuda. Todo el tiempo hace seguimiento. El estudiante gana autonomía y confianza.</p>")],
+["Importancia","<p>Permiten comprobar si las estrategias generan cambios positivos y si las habilidades se mantienen con el tiempo, además de favorecer independencia y seguridad. Así las intervenciones son más efectivas, individualizadas y orientadas al desarrollo integral.</p>"]]},
+
+{id:"evaluacion-psicopedagogica",t:"Evaluación psicopedagógica",c:"#26346b",d:"Los procesos que permiten identificar necesidades, habilidades y barreras para el aprendizaje.",s:[
+["¿Qué es?","<p>Es un proceso sistemático de recopilación y análisis de información sobre el estudiante y los contextos en que se desarrolla, principalmente el familiar y el escolar. Busca comprender cómo aprende, cuáles son sus fortalezas, qué dificultades presenta y qué factores influyen en su desempeño.</p><p><b>No se enfoca solo en el estudiante:</b> también considera el salón de clases, la forma de enseñar, la convivencia, el ambiente familiar y los recursos. Unas bajas calificaciones no significan necesariamente poca capacidad: pueden deberse a dificultades de comprensión, factores emocionales o familiares, falta de estrategias de enseñanza o barreras del entorno.</p>"],
+["Objetivos",L(["Identificar necesidades educativas y dificultades que afectan el aprendizaje.","Reconocer habilidades y fortalezas; conocer estilo y ritmo de aprendizaje.","Identificar factores familiares, sociales y escolares, y detectar barreras.","Proporcionar información para diseñar estrategias y orientar a docentes y familias.","Dar seguimiento a los resultados."])],
+["Características",L(["<b>Integral</b>, <b>individualizada</b> y <b>contextualizada</b>.","<b>Sistemática</b> y <b>colaborativa</b>.","<b>Continua:</b> no termina con el informe.","<b>Ética y confidencial.</b>"])],
+["Aspectos que se evalúan",T(["Área","Ejemplos"],[["Cognitiva","Atención, memoria, razonamiento, comprensión, resolución de problemas"],["Académica","Lectura, escritura, matemáticas"],["Emocional","Autoestima, motivación, manejo de emociones"],["Social","Convivencia, comunicación, participación"],["Familiar","Dinámica, acompañamiento, condiciones del hogar"],["Escolar","Ambiente del aula, relación con docentes, estrategias de enseñanza"]])+"<p>No todos los estudiantes necesitan evaluarse en todas las áreas ni con los mismos instrumentos.</p>"],
+["Técnicas e instrumentos",T(["Técnica","¿Para qué sirve?"],[["Entrevista","Obtener información del estudiante, familiares y docentes"],["Observación","Identificar conductas e interacciones en situaciones reales"],["Pruebas psicométricas","Explorar habilidades o procesos con instrumentos estandarizados"],["Pruebas pedagógicas","Conocer el desempeño en lectura, escritura y matemáticas"],["Cuestionarios","Recopilar información específica"],["Revisión de trabajos","Analizar avances y formas de resolver actividades"]])+"<p>Una prueba por sí sola no explica toda la situación: sus resultados deben relacionarse con la información de otras técnicas.</p>"],
+["Fases",O(["Identificación de la necesidad.","Recopilación de información.","Selección y aplicación de instrumentos.","Análisis de resultados, considerando dificultades y fortalezas.","Elaboración del informe.","Propuesta de intervención.","Seguimiento."])+"<h3>El informe psicopedagógico</h3><p>Organiza la información y orienta las decisiones. Suele incluir datos generales, motivo de evaluación, antecedentes relevantes, técnicas utilizadas, resultados, fortalezas y necesidades, conclusiones y recomendaciones para escuela y familia. Debe usar un lenguaje claro y respetuoso, evitando etiquetas.</p>"],
+["Ejemplo práctico",X("<p>Una maestra observa que un alumno de tercer grado lee con dificultad, tarda más en terminar actividades y evita leer en voz alta. En vez de suponer falta de interés, pide apoyo a psicología. Se realizan entrevistas con familia y docente, observación en el aula, revisión de trabajos y actividades de lectura. Se identifica que debe fortalecer la comprensión lectora y que se siente inseguro al leer frente al grupo.</p><p>Se proponen lecturas según su nivel, cuentos e imágenes, tiempo adicional, evitar exponerlo de forma inesperada, reconocer sus avances y mantener comunicación con la familia.</p>")],
+["Importancia","<p>Da una base a la intervención para que no se haga solo a partir de suposiciones, ayuda a docentes y familias a comprender las dificultades y permite ver al estudiante de manera integral. Evaluar no es buscar defectos ni etiquetar, sino conocer mejor a la persona para ofrecerle los apoyos que necesita.</p>"]]},
+
+{id:"mesosistema",t:"Mesosistema",c:"#1f8a8a",d:"La relación entre los diferentes entornos en los que se desarrolla una persona.",s:[
+["Introducción","<p>El desarrollo de una persona depende también de la relación entre los espacios en los que participa. Cuando familia y docentes se comunican, hay mejor coordinación para atender las necesidades de un estudiante.</p>"],
+["¿Qué es?","<p>Es un nivel del modelo ecológico del desarrollo humano de <b>Urie Bronfenbrenner</b>. Se refiere a las relaciones entre dos o más entornos en los que una persona participa directamente. A diferencia del microsistema (los espacios donde convive), el mesosistema se centra en la conexión entre ellos.</p>"+L(["Relación entre familia y escuela.","Comunicación entre docentes y profesionales de apoyo.","Relación entre la familia y las actividades deportivas.","Colaboración entre la escuela y los servicios de atención psicológica."])],
+["Objetivos y características",L(["Comprender cómo se relacionan los entornos y qué influencia tienen.","Favorecer la comunicación y la colaboración entre familias, docentes y profesionales.","Fortalecer las redes de apoyo y mejorar el aprendizaje, la convivencia y el bienestar.","<b>Características:</b> relacional, interactivo, dinámico, colaborativo, contextual e influyente en el desarrollo."])],
+["Niveles del modelo ecológico",T(["Nivel","Qué es","Ejemplo"],[["Microsistema","Entorno cercano con relaciones directas","Familia, escuela, amigos, deporte"],["Mesosistema","Relaciones entre dos o más microsistemas","Comunicación entre padres y maestros"],["Exosistema","Espacios donde la persona no participa directamente pero que influyen","Condiciones laborales de los padres"],["Macrosistema","Valores, creencias, costumbres, leyes y cultura","Creencias sociales sobre educación y discapacidad"],["Cronosistema","Cambios a lo largo del tiempo","Cambio de escuela o separación familiar"]])+"<h3>En el ámbito educativo</h3><p>Con comunicación entre familia y escuela es posible identificar necesidades, compartir información y establecer estrategias. Con poca comunicación o conflicto, cuesta dar continuidad a los apoyos.</p><h3>Qué fortalece el mesosistema</h3>"+L(["Comunicación constante entre familia y escuela.","Participación de los padres en el proceso educativo.","Trabajo colaborativo entre docentes y psicólogos.","Acuerdos, respeto, confianza y seguimiento de las estrategias."])],
+["Ejemplo práctico",X("<p>Un estudiante tiene dificultades para relacionarse y participa menos en clase. La docente habla con la familia; la madre cuenta que cambiaron algunas dinámicas familiares y que el niño también está más aislado en casa. Acuerdan mantener comunicación, realizar actividades que favorezcan la convivencia y observar cambios, y piden orientación al psicólogo educativo. El mesosistema se ve en la relación entre familia, escuela y profesional de apoyo.</p>")],
+["Importancia","<p>Permite entender que las dificultades no se explican solo por la conducta individual, favorece las redes de apoyo y la continuidad de las acciones, y hace posibles intervenciones más completas que consideran a la persona y las relaciones de su vida cotidiana.</p>"]]},
+
+{id:"etica-profesional",t:"Ética profesional",c:"#b8466f",d:"Los principios y responsabilidades que orientan el ejercicio de la Psicología.",s:[
+["Introducción","<p>Las decisiones de un profesional pueden tener consecuencias en la vida de otras personas. La ética no consiste solo en cumplir reglas, sino en reconocer la responsabilidad frente a las necesidades, derechos y bienestar de quienes reciben su atención.</p>"],
+["¿Qué es?","<p>Conjunto de principios, valores y normas que orientan el comportamiento durante el ejercicio profesional. En psicología es especialmente importante porque se maneja información personal, situaciones familiares y experiencias sensibles: hay que respetar la confidencialidad y reconocer los límites de los propios conocimientos.</p>"],
+["Objetivos",L(["Orientar el comportamiento profesional y garantizar una atención responsable y de calidad.","Promover el respeto a la dignidad y los derechos humanos.","Proteger la privacidad y evitar daño o discriminación.","Establecer límites adecuados y fortalecer la confianza."])],
+["Características",L(["<b>Responsabilidad</b> y <b>honestidad.</b>","<b>Confidencialidad,</b> considerando las excepciones legales y de protección.","<b>Respeto</b> y <b>justicia.</b>","<b>Compromiso</b> e <b>integridad.</b>","<b>Competencia profesional:</b> reconocer capacidades, actualizarse y canalizar cuando una situación supera la preparación."])],
+["Principios",T(["Principio","En qué consiste"],[["Respeto a la dignidad humana","Trato respetuoso sin importar edad, género, condición social, cultura o discapacidad"],["Confidencialidad y privacidad","Proteger la información; no compartirla sin justificación válida"],["Beneficencia","Procurar el bienestar de las personas"],["No maleficencia","Evitar daño físico, emocional, psicológico o social"],["Justicia e igualdad","Trato justo, sin exclusión ni discriminación"],["Responsabilidad profesional","Actuar dentro del ámbito de competencia y reconocer límites"],["Consentimiento informado","Explicar objetivos, procedimientos y alcances para que la persona acepte libremente. Con menores se considera la autorización de madres, padres o tutores y el asentimiento del menor"]])+"<h3>En la intervención educativa</h3>"+L(["Evitar etiquetar o discriminar a los estudiantes.","Respetar la privacidad y no divulgar diagnósticos o situaciones personales.","Usar estrategias que no afecten la dignidad.","Mantener comunicación respetuosa con las familias.","No realizar evaluaciones para las que no se tiene preparación y canalizar cuando sea necesario."])+"<h3>Dilemas éticos</h3><p>Ocurren cuando hay que decidir entre alternativas que involucran principios, responsabilidades o derechos. Por ejemplo, si un estudiante revela una situación de riesgo, el psicólogo debe proteger al estudiante, respetar su privacidad y cumplir con sus obligaciones legales y profesionales de protección.</p>"],
+["Ejemplo práctico",X("<p>En una secundaria, una psicóloga entrevista a un estudiante con dificultades emocionales y de convivencia. Él comparte una situación familiar que le preocupa y pide que no se cuente a nadie. Ella le explica que la información será confidencial, pero que si hay riesgo para su seguridad o la de otra persona deberá buscar apoyo y activar medidas de protección. Después, si es necesario, propone acompañamiento y colabora con los responsables compartiendo solo la información indispensable.</p>")],
+["Importancia","<p>Hace que las acciones se orienten al respeto de los derechos, la dignidad y el bienestar. Ayuda a construir confianza, proteger la información y evitar intervenciones que perjudiquen, y orienta al profesional ante dilemas difíciles. No es solo un requisito: es parte esencial de la práctica diaria y del compromiso con la sociedad.</p>"]]}
+];
+
+var nav=document.getElementById("nav"),main=document.getElementById("main"),menu=document.getElementById("menu");
+nav.innerHTML='<a class="brand" href="#inicio">Tejiendo Entornos</a><p class="tag">Conectando personas, aprendizajes y realidades.</p><a class="l" href="#inicio" data-id="inicio">Inicio</a>'+topics.map(function(x){return '<a class="l" href="#'+x.id+'" data-id="'+x.id+'">'+x.t+'</a>'}).join("");
+
+function home(){
+return '<section class="hero"><h1>Tejiendo entornos</h1><p class="sub">Conectando personas, aprendizajes y realidades.</p></section>'+
+'<h2>¡Bienvenidos!</h2><p>Te damos la bienvenida a Tejiendo Entornos, un espacio creado para explorar, comprender y compartir conocimientos relacionados con la intervención profesional en los ámbitos educativo y social.</p><p>Esta wiki surge con la intención de reunir información sobre diferentes herramientas, estrategias y perspectivas que permiten comprender las necesidades de las personas, así como la influencia que tienen sus relaciones y los contextos en los que se desarrollan.</p><p>A lo largo de este recorrido abordaremos temas que forman parte de la intervención psicológica y educativa, desde la colaboración entre profesionales y docentes hasta la evaluación psicopedagógica, la educación inclusiva, las relaciones entre los diferentes entornos, el acompañamiento y la ética profesional.</p>'+
+'<h2>¿Por qué Tejiendo Entornos?</h2><p>Elegimos este nombre porque consideramos que cada persona forma parte de diferentes entornos que se relacionan entre sí. La familia, la escuela, la comunidad y la sociedad influyen en nuestras experiencias, aprendizajes y formas de relacionarnos.</p><p>Así como un tejido se construye mediante la unión de diferentes hilos, el desarrollo humano también se construye a partir de múltiples experiencias, relaciones y oportunidades.</p><p>Por eso, creemos que para intervenir es necesario mirar más allá de una dificultad individual y comprender todo aquello que rodea a cada persona.</p>'+
+'<h2>¿Qué encontrarás en esta wiki?</h2><div class="grid">'+topics.map(function(x){return '<a class="card" style="--c:'+x.c+'" href="#'+x.id+'"><b>'+x.t+'</b><span>'+x.d+'</span></a>'}).join("")+'</div>'+
+'<h2>Nuestro propósito</h2><p>Ofrecer un espacio de consulta y aprendizaje que permita comprender la importancia de una intervención integral, inclusiva y responsable.</p><p>Buscamos reconocer que cada persona tiene necesidades, capacidades y experiencias diferentes, por lo que es fundamental desarrollar estrategias que respeten su individualidad y favorezcan su bienestar.</p>'+
+'<h2>Una reflexión para comenzar</h2><blockquote class="quote">Cada persona tiene una historia, cada entorno influye de una manera diferente y cada intervención representa una oportunidad para generar cambios positivos.<br><br>Porque comprender los contextos también es una forma de transformar realidades.</blockquote>'+
+'<footer>¡Gracias por visitar Tejiendo Entornos! ♡</footer>';
+}
+
+function page(i){
+var x=topics[i],p=topics[i-1],n=topics[i+1];
+return '<section class="hero" style="padding-bottom:0"><h1 style="font-size:clamp(2rem,5vw,3rem);color:'+x.c+'">'+x.t+'</h1><p class="sub">'+x.d+'</p></section>'+
+x.s.map(function(s){return "<h2>"+s[0]+"</h2>"+s[1]}).join("")+
+'<div class="pn"><span>'+(p?'<a href="#'+p.id+'">← '+p.t+'</a>':'<a href="#inicio">← Inicio</a>')+'</span><span>'+(n?'<a href="#'+n.id+'">'+n.t+' →</a>':'<a href="#inicio">Volver al inicio</a>')+'</span></div><footer>¡Gracias por visitar Tejiendo Entornos! ♡</footer>';
+}
+
+function route(){
+var id=(location.hash||"#inicio").slice(1),i=topics.findIndex(function(x){return x.id===id});
+if(i<0)id="inicio";
+main.innerHTML=i<0?home():page(i);
+document.title=(i<0?"":topics[i].t+" · ")+"Tejiendo Entornos";
+nav.querySelectorAll("a.l").forEach(function(a){a.getAttribute("data-id")===id?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current")});
+nav.classList.remove("open");menu.setAttribute("aria-expanded","false");
+window.scrollTo(0,0);
+}
+menu.onclick=function(){var o=nav.classList.toggle("open");menu.setAttribute("aria-expanded",o)};
+window.addEventListener("hashchange",route);route();
+</script>
+</body>
+</html>
